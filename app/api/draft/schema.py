@@ -1,7 +1,13 @@
-from fastapi import APIRouter
 from pydantic import BaseModel, Field
+from enum import Enum
 
-router = APIRouter()
+
+class Tone(str, Enum):
+    OFFICIAL = "공식적"
+    FRIENDLY = "친근함"
+    PROFESSIONAL = "전문적"
+    CASUAL = "캐주얼"
+    FORMAL = "격식있음"
 
 
 class DraftRequest(BaseModel):
@@ -18,9 +24,13 @@ class DraftRequest(BaseModel):
 
     """
 
-    message: str = Field(description="글쓰기 요청 메세지")
+    topic: str = Field(description="주제 또는 카테고리")
+    target_audience: str = Field(description="타겟 독자")
+    tone: Tone = Field(description="글의 톤앤 매너")
+    additional_info: str = Field(description="추가 요청사항")
 
 
-@router.get("/draft")
-def get_draft():
-    return {"message": "Draft"}
+class DraftResponse(BaseModel):
+    response: str = Field(description="응답 메세지")
+    title: str = Field(description="포스팅 제목")
+    draft: str = Field(description="글의 초안")

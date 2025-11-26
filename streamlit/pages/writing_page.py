@@ -21,7 +21,7 @@ with col1:
     content = st.text_area(
         "내용",
         placeholder="여기에 글을 작성하세요...",
-        height=500,
+        height=1500,
         key="article_content",
     )
 

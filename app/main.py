@@ -1,11 +1,11 @@
 from fastapi import FastAPI
 import uvicorn
 
-from app.experiment.router import router as experiment_router
+from app.api.draft.router import router as draft_router
 
 app = FastAPI()
 
-app.include_router(experiment_router)
+app.include_router(draft_router, prefix="/api")
 
 
 @app.get("/")
