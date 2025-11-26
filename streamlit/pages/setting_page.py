@@ -1,9 +1,8 @@
 import requests
 import streamlit as st
 
-from app.core.config import config
 
-FASTAPI_SERVER_URL = config.FASTAPI_SERVER_URL.rstrip("/")
+FASTAPI_SERVER_URL = "http://localhost:8000"
 
 
 def build_payload(topic_value, audience_value, tone_value, info_value):
